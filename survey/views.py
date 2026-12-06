@@ -1,6 +1,6 @@
 from django.shortcuts import render, redirect
 from django.contrib import messages
-from django.contrib.auth.decorators import login_required
+from django.contrib.admin.views.decorators import staff_member_required
 from django.db.models import Avg
 
 from .forms import SurveyResponseForm
@@ -21,7 +21,7 @@ def home(request):
 
     return render(request, 'survey/home.html', {'form': form})
 
-@login_required
+@staff_member_required(login_url='login')
 def results(request):
     responses = SurveyResponse.objects.all().order_by('-submitted_at')
 
